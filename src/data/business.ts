@@ -92,7 +92,9 @@ export const SERVICE_CATEGORIES = [
       { name: 'Beard Trim',                   price: 'From £10', dur: '10–20 min' },
       { name: 'The Texture Cut and Wash',     price: 'From £30', dur: '45 min – 1 hr 15 min' },
       { name: 'Line Up Only',                 price: 'From £8',  dur: '10–15 min' },
+      { name: 'Design (Haircut add on)',      price: '£5',       dur: '5 min' },
       { name: '7 Days+ Enhancements',         price: '£5',       dur: '35 min' },
+      { name: 'Wash & Style',                 price: '£20',      dur: '15 min' },
       { name: 'The Full Texture Experience',  price: 'From £55', dur: '1 hr 5 min – 1 hr 35 min' },
       { name: 'Facial',                       price: '£25',      dur: '20 min' },
       { name: 'Hot Towel',                    price: '£5',       dur: '5 min' },
@@ -115,7 +117,7 @@ export const TEAM = [
 export const STATS: { n: number; suffix: string; label: string; href?: string }[] = [
   { n: 17, suffix: '+', label: 'Years experience' },
   { n: 5,  suffix: '', label: 'Master barbers', href: '/team' },
-  { n: 10, suffix: '', label: 'Services offered' },
+  { n: 12, suffix: '', label: 'Services offered' },
   { n: 53, suffix: '', label: '5★ reviews' },
 ]
 
