@@ -64,3 +64,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Booking panel skeleton: one sheen sweep across the whole placeholder (transform only, compositor-friendly) */
+.skeleton-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(244, 237, 228, 0.75) 50%, transparent 100%);
+  animation: skeletonSheen 1.8s ease-in-out infinite;
+}
+@keyframes skeletonSheen { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-sheen::after { animation: none; }
+}

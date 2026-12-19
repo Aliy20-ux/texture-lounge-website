@@ -8,7 +8,12 @@ export default function FloatingCTA() {
   const { openBooking } = useBooking()
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.9)
+    const onScroll = () => {
+      // the booking panel is the destination — no point floating a button over it
+      const panel = document.getElementById('booking-widget')?.getBoundingClientRect()
+      const overPanel = !!panel && panel.top < window.innerHeight * 0.75 && panel.bottom > window.innerHeight * 0.25
+      setVisible(window.scrollY > window.innerHeight * 0.9 && !overPanel)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
