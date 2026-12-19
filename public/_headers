@@ -6,12 +6,16 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com https://widget.treatwell.co.uk; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
-# Vite's own build output is content-hashed (filename changes when content changes) — safe to cache forever.
+# JS/CSS are content-hashed, but a deploy can briefly answer a not-yet-propagated hashed file with the
+# SPA fallback (index.html). A year-long immutable lifetime would pin that bad response in the browser,
+# so keep these short and revalidating — the worst case is minutes, not a year.
 /assets/*.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 
 /assets/*.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Fonts keep the long lifetime: their hashed names don't change between deploys, so they can't hit that window.
 
 /assets/*.woff2
   Cache-Control: public, max-age=31536000, immutable
