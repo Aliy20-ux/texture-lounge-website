@@ -53,11 +53,21 @@ export const HOURS_GROUPED = [
   { day: 'Every day', time: '10am – 6pm' },
 ]
 
-/** Returns { open, label } — whether the salon is open right now, and a short display label. */
+const EDINBURGH_CLOCK = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/London',
+  weekday: 'short',
+  hour: 'numeric',
+  minute: 'numeric',
+  hourCycle: 'h23',
+})
+const WEEKDAY_TO_DOW: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
+
+/** Returns { open, label } — whether the salon is open right now (Edinburgh time, wherever the visitor is), and a short display label. */
 export function isOpenNow(date = new Date()): { open: boolean; label: string } {
-  const dow = date.getDay()
+  const parts = Object.fromEntries(EDINBURGH_CLOCK.formatToParts(date).map(p => [p.type, p.value]))
+  const dow = WEEKDAY_TO_DOW[parts.weekday]
   const today = HOURS.find(h => h.dow === dow)!
-  const minutesNow = date.getHours() * 60 + date.getMinutes()
+  const minutesNow = Number(parts.hour) * 60 + Number(parts.minute)
   const [oh, om] = today.open.split(':').map(Number)
   const [ch, cm] = today.close.split(':').map(Number)
   const openMinutes  = oh * 60 + om
