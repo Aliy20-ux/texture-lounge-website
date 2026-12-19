@@ -81,23 +81,21 @@ export const SERVICE_CATEGORIES = [
   {
     name: 'Curly Services',
     services: [
-      { name: 'Curly Texture Cut, Wash & Style',     price: 'From £101.50', dur: '1 hr 45 min' },
-      { name: 'Texture Transformation Wash & Style', price: 'From £35',     dur: '1 hr 20 min' },
+      { name: 'Curly Texture Cut, Wash & Style',     price: '£145',      dur: '1 hr 50 min' },
+      { name: 'Texture Transformation Wash & Style', price: '£50',       dur: '1 hr 25 min' },
     ],
   },
   {
     name: 'Barbering',
     services: [
-      { name: "Men's Haircut",            price: 'From £14',   dur: '30–50 min' },
-      { name: 'Beard Trim',               price: 'From £7',    dur: '10–15 min' },
-      { name: 'The Texture Cut and Wash', price: 'From £30',   dur: '45 min – 1 hr 5 min' },
-      { name: 'Line Up Only',             price: 'From £7',    dur: '10 min' },
-      { name: 'Line Up Relaxer',          price: 'From £7',    dur: '25 min' },
-      { name: '7 Days+ Enhancements',     price: 'From £3.50', dur: '35 min' },
-      { name: 'The Texture Experience',   price: 'From £55',   dur: '1 hr 5 min – 1 hr 25 min' },
-      { name: 'Facial',                   price: '£25',        dur: '20 min' },
-      { name: 'Hot Towel',                price: '£5',         dur: '5 min' },
-      { name: 'Bald Haircuts',            price: 'From £20',   dur: '20–30 min' },
+      { name: "Men's Haircut",                price: 'From £20', dur: '30 min – 1 hr' },
+      { name: 'Beard Trim',                   price: 'From £10', dur: '10–20 min' },
+      { name: 'The Texture Cut and Wash',     price: 'From £30', dur: '45 min – 1 hr 15 min' },
+      { name: 'Line Up Only',                 price: 'From £8',  dur: '10–15 min' },
+      { name: '7 Days+ Enhancements',         price: '£5',       dur: '35 min' },
+      { name: 'The Full Texture Experience',  price: 'From £55', dur: '1 hr 5 min – 1 hr 35 min' },
+      { name: 'Facial',                       price: '£25',      dur: '20 min' },
+      { name: 'Hot Towel',                    price: '£5',       dur: '5 min' },
     ],
   },
 ]
@@ -117,7 +115,7 @@ export const TEAM = [
 export const STATS: { n: number; suffix: string; label: string; href?: string }[] = [
   { n: 17, suffix: '+', label: 'Years experience' },
   { n: 5,  suffix: '', label: 'Master barbers', href: '/team' },
-  { n: 12, suffix: '', label: 'Services offered' },
+  { n: 10, suffix: '', label: 'Services offered' },
   { n: 53, suffix: '', label: '5★ reviews' },
 ]
 
@@ -141,7 +139,7 @@ export const REVIEWS = [
   { name: 'Asim N.',       score: 5, text: "Highly recommend, insane barber knows how to cut all types of hair especially curly hair 🙏u will leave the shop lookin fresh", service: 'Google Review' },
   { name: 'Marcus T.',     score: 5, text: "I've been to salons across Edinburgh and nothing comes close. Erin has an instinct for what actually suits your face — she didn't just cut my hair, she changed the way I carry myself.", service: "Men's Haircut" },
   { name: 'Callum R.',     score: 5, text: "The hot towel finish is a full ritual. I came in stressed and left feeling completely reset. The space itself does something to you — it's genuinely unlike anywhere else.", service: 'Hot Towel' },
-  { name: 'David S.',      score: 5, text: "I was sceptical about spending this much on a haircut. After the first visit I understood immediately. This is not a haircut. It's an hour of being looked after properly.", service: 'The Texture Experience' },
+  { name: 'David S.',      score: 5, text: "I was sceptical about spending this much on a haircut. After the first visit I understood immediately. This is not a haircut. It's an hour of being looked after properly.", service: 'The Full Texture Experience' },
   { name: 'Rory M.',       score: 5, text: "Erin has been cutting my hair for six months now. She remembers exactly what I want, suggests subtle changes that always turn out to be exactly right. Outstanding.", service: 'The Texture Cut and Wash' },
 ]
 
@@ -152,7 +150,7 @@ export const FAQS = [
   },
   {
     q: 'How long does a visit take?',
-    a: 'It depends on the service — a Men\'s Haircut is 30–50 minutes, while a full Curly Texture Cut, Wash & Style runs around 1 hr 45. We build in time for the consultation and finish, so you\'re never rushed.',
+    a: 'It depends on the service — a Men\'s Haircut is 30 minutes to an hour, while a full Curly Texture Cut, Wash & Style runs around 1 hr 50. We build in time for the consultation and finish, so you\'re never rushed.',
   },
   {
     q: 'What should I do before my appointment?',
