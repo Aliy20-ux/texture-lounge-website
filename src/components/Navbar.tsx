@@ -31,12 +31,12 @@ function MagneticCTA() {
       onClick={openBooking}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="hidden md:flex group items-center gap-2 bg-terracotta rounded-full pl-5 pr-1.5 py-1.5 hover:bg-rust transition-colors duration-300 shadow-lg"
+      className="hidden md:flex flex-shrink-0 group items-center gap-2 bg-terracotta rounded-full pl-4 lg:pl-5 pr-1.5 py-1.5 hover:bg-rust transition-colors duration-300 shadow-lg"
     >
-      <span className="text-cream text-xs md:text-sm font-geist font-medium tracking-[0.12em] uppercase">
+      <span className="text-cream text-xs lg:text-sm font-geist font-medium tracking-[0.1em] lg:tracking-[0.12em] uppercase whitespace-nowrap">
         Book Now
       </span>
-      <span className="flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-full bg-cream/20 group-hover:bg-cream/30 transition-colors duration-300">
+      <span className="flex items-center justify-center w-7 h-7 lg:w-8 lg:h-8 rounded-full bg-cream/20 group-hover:bg-cream/30 transition-colors duration-300">
         <ArrowRight className="w-3.5 h-3.5 text-cream group-hover:translate-x-0.5 transition-transform duration-300" />
       </span>
     </button>
@@ -69,24 +69,24 @@ export default function Navbar() {
   return (
     <>
       <div ref={headerRef} className="fixed top-0 left-0 right-0 z-50">
-        <nav className="relative px-5 md:px-12 py-4 md:py-5 flex items-center justify-between bg-charcoal border-b border-cream/10">
+        <nav className="relative px-5 md:px-7 lg:px-12 py-4 md:py-5 flex items-center justify-between bg-charcoal border-b border-cream/10">
         <Link to="/" onClick={() => setMenuOpen(false)} className="relative z-50 flex-shrink-0 leading-none" aria-label="Texture Lounge — home">
           <img
             src="/assets/logo-wordmark.webp"
             alt="Texture Lounge"
-            className="h-9 md:h-11 w-auto object-contain"
+            className="h-9 md:h-10 lg:h-11 w-auto object-contain"
           />
         </Link>
 
         {/* Desktop links with animated underline */}
-        <ul className="hidden md:flex items-center gap-8 list-none">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-8 list-none">
           {LINKS.map(l => {
             const isActive = pathname === l.href
             return (
               <li key={l.href} className="relative group">
                 <NavLink
                   to={l.href}
-                  className={`font-geist text-sm tracking-wide transition-colors duration-300 ${
+                  className={`font-geist text-[0.8125rem] lg:text-sm whitespace-nowrap tracking-wide transition-colors duration-300 ${
                     isActive ? 'text-cream font-normal' : 'text-cream font-light hover:text-terracotta'
                   }`}
                 >
